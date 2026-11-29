@@ -55,6 +55,7 @@ function playRound(playerChoice, computerChoice) {
     // ELSE the computer wins
     if (playerChoice === computerChoice) {
         console.log('It\'s a tie!');
+        tie++;
     } else if (playerChoice === 'rock' && computerChoice === 'scissors') {
         console.log('Player wins!');
         // Increment the player's score
