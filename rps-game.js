@@ -1,6 +1,8 @@
 // Initialize player and computer scores
 let playerScore = 0;
 let computerScore = 0;
+// Initialize tie count
+let tie = 0;
 // Initialize round number
 let round = 1;
 
@@ -97,6 +99,7 @@ function checkWinner() {
     console.log('Final score:');
     console.log('Player score:', playerScore);
     console.log('Computer score:', computerScore);
+    console.log('Tie count:', tie);
     console.log('------------')
     // Determine the winner based on the final scores
     // IF the player's score is greater than the computer's score, the player wins
