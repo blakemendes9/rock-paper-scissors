@@ -1,6 +1,8 @@
 // Initialize player and computer scores
-playerScore = 0;
-computerScore = 0;
+let playerScore = 0;
+let computerScore = 0;
+// Initialize round number
+let round = 1;
 
 // Function to get the computer's choice
 function getComputerChoice() {
@@ -60,3 +62,47 @@ function playRound(playerChoice, computerChoice) {
         computerScore++;
     }
 }
+
+// Function to play the game
+function playGame() {
+    // Initialize the round counter if it doesn't exist
+    if (round < 6) {
+        console.log(`Round ${round}`);
+        // Get the player's and computer's choices
+        const playerChoice = getPlayerChoice();
+        const computerChoice = getComputerChoice();
+        // Play a round of the game
+        playRound(playerChoice, computerChoice);
+        // Increment the round counter and play the next round
+        round++;
+        // Call the function recursively to play the next round
+        return playGame();
+    }else {
+        // Check the winner after all rounds are played
+        checkWinner();
+    }
+}
+
+// Function to check the winner after all rounds are played
+function checkWinner() {
+    // Display the final scores and determine the winner
+    console.log('------------')
+    console.log('Final score:');
+    console.log('Player score:', playerScore);
+    console.log('Computer score:', computerScore);
+    console.log('------------')
+    // Determine the winner based on the final scores
+    // IF the player's score is greater than the computer's score, the player wins
+    // ELSE IF the computer's score is greater than the player's score, the computer wins
+    // ELSE the game ends in a tie
+    if (playerScore > computerScore) {
+        console.log('Player wins the game!');
+    } else if (computerScore > playerScore) {
+        console.log('Computer wins the game!');
+    } else {
+        console.log('The game ends in a tie!');
+    }
+}
+
+// Start the game
+playGame();
