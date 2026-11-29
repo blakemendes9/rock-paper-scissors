@@ -1,3 +1,7 @@
+// Initialize player and computer scores
+playerScore = 0;
+computerScore = 0;
+
 // Function to get the computer's choice
 function getComputerChoice() {
     const rock = "rock";
@@ -31,4 +35,28 @@ function getPlayerChoice() {
     }
     // RETURN the player's choice
     return playerChoice;
+}
+
+// Function to play a round of the game
+function playRound(playerChoice, computerChoice) {
+    // IF the player's choice matches the computer's choice, it's a tie
+    // ELSE IF the player's choice beats the computer's choice, the player wins
+    // ELSE the computer wins
+    if (playerChoice === computerChoice) {
+        console.log('It\'s a tie!');
+    } else if (playerChoice === 'rock' && computerChoice === 'scissors') {
+        console.log('Player wins!');
+        // Increment the player's score
+        playerScore++;
+    } else if (playerChoice === 'paper' && computerChoice === 'rock') {
+        console.log('Player wins!');
+        playerScore++;
+    } else if (playerChoice === 'scissors' && computerChoice === 'paper') {
+        console.log('Player wins!');
+        playerScore++;
+    } else {
+        console.log('Computer wins!');
+        // Increment the computer's score
+        computerScore++;
+    }
 }
