@@ -4,8 +4,26 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Rock Paper Scissors</title>
-        <script src="rps-game.js"></script>
+        <link rel="stylesheet" href="styles.css">
     </head>
     <body>
+        <main class="main-content">
+            <h1 id="title">Welcome to Rock Paper Scissors!</h1>
+            <div class="scores">
+                <p id="player-score">Player: <span id="player-score-value">0</span></p>
+                <p id="computer-score">Computer: <span id="computer-score-value">0</span></p>
+            </div>
+            <div id="result"></div>
+            <div class="choice-section">
+                <h3 id="choice-prompt">Make your choice:</h3>
+                <div class="choices">
+                    <button id="rock">Rock</button>
+                    <button id="paper">Paper</button>
+                    <button id="scissors">Scissors</button>
+                    <button id="reset">Reset</button>
+                </div>
+            </div>
+        </main>
+        <script src="rps-game.js"></script>
     </body>
 </html>
