@@ -1,6 +1,7 @@
 const playerScoreElement = document.getElementById('player-score-value');
 const computerScoreElement = document.getElementById('computer-score-value');
 const resultElement = document.getElementById('result');
+const choicePromptElement = document.getElementById('choice-prompt');
 const rockButton = document.getElementById('rock');
 const paperButton = document.getElementById('paper');
 const scissorsButton = document.getElementById('scissors');
@@ -45,14 +46,16 @@ function updateGameRound(btn) {
     playerScoreElement.textContent = playerScore;
     computerScoreElement.textContent = computerScore;
     if (playerScore === 5) {
-        resultElement.textContent = 'You win the game! Reset game?';
+        resultElement.innerHTML = '<p id="game-over">GAME OVER!</p><p>Player wins.</p>';
+        choicePromptElement.textContent = 'Reset Game?';
         rockButton.style.display = 'none';
         paperButton.style.display = 'none';
         scissorsButton.style.display = 'none';
         resetButton.style.display = 'block';
         resetButton.addEventListener('click', resetGame);
     } else if (computerScore === 5) {
-        resultElement.textContent = 'Computer wins the game! Reset game?';
+        resultElement.innerHTML = '<p id="game-over">GAME OVER!</p><p>Computer wins.</p>';
+        choicePromptElement.textContent = 'Reset Game?';
         rockButton.style.display = 'none';
         paperButton.style.display = 'none';
         scissorsButton.style.display = 'none';
