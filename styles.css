@@ -1,11 +1,18 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
+    padding: clamp(8px, 3vw, 12px);
     background-color: #164143;
 }
 
@@ -16,7 +23,7 @@ body {
     justify-content: center;
     width: 100%;
     max-width: 600px;
-    padding: 20px;
+    padding: clamp(12px, 4vw, 20px);
     background-color: #7fe8ed;
     border: 2px solid #7e7b7b;
     border-radius: 5px;
@@ -27,6 +34,7 @@ body {
     font-weight: bold;
     color: #333;
     margin-bottom: 20px;
+    text-align: center;
     text-decoration: underline;
 }
 
@@ -51,7 +59,6 @@ body {
     min-height: 50px;
 }
 
-
 .choice-section {
     display: flex;
     flex-direction: column;
@@ -73,7 +80,8 @@ body {
 
 .choices button {
     flex: 1;
-    padding: 10px;
+    min-width: 0;
+    padding: 10px 6px;
     text-align: center;
     background-color: #e8e40c;
     border: 1px solid #656565;
@@ -105,4 +113,64 @@ body {
     padding: 5px;
     -webkit-text-stroke: 2px black;
     paint-order: stroke fill;
+}
+
+@media (max-width: 480px) {
+    body {
+        justify-content: flex-start;
+        padding: 8px;
+    }
+
+    .main-content {
+        margin: 8px auto;
+        padding: 16px 12px;
+    }
+
+    #title {
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    .scores,
+    .choice-section,
+    .choices {
+        max-width: 100%;
+    }
+
+    .scores {
+        font-size: 16px;
+    }
+
+    #result {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    #game-over {
+        font-size: 32px;
+        -webkit-text-stroke-width: 1.5px;
+    }
+}
+
+@media (max-width: 320px) {
+    .main-content {
+        padding: 12px 8px;
+    }
+
+    #title {
+        font-size: 24px;
+    }
+
+    .scores {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .choices {
+        gap: 6px;
+    }
+
+    .choices button {
+        font-size: 14px;
+    }
 }
