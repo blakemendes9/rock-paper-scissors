@@ -22,21 +22,7 @@ function getComputerChoice() {
     }
 }
 
-// Function to get the player's choice
-function getPlayerChoice() {
-    // Prompt the player to choose rock, paper, or scissors and convert the input to lowercase
-    const playerChoice = prompt("Choose rock, paper, or scissors: ").toLowerCase();
-    // Validate the player's choice
-    if (!playerChoice) {
-        alert("No choice made. Please choose rock, paper, or scissors.");
-        return getPlayerChoice(); // Call the function recursively to prompt the player again
-    }else if (playerChoice !== "rock" && playerChoice !== "paper" && playerChoice !== "scissors") {
-        alert("Invalid choice. Please choose rock, paper, or scissors.");
-        return getPlayerChoice();
-    }
-    console.log('Player choice:', playerChoice);
-    return playerChoice;
-}
+
 
 // Function to play a round of the game
 function playRound(playerChoice, computerChoice) {
