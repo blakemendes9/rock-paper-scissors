@@ -41,6 +41,13 @@ body {
     color: #333;
 }
 
+#result {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
 .choice-section {
     display: flex;
     flex-direction: column;
@@ -79,4 +86,8 @@ body {
 .choices button:hover {
     background-color: #e5df65;
     border-color: #999;
+}
+
+#reset {
+    display: none;
 }
